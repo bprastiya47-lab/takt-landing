@@ -138,6 +138,7 @@ export const id: Dictionary = {
     eyebrow: '03 / GALERI DUNIA',
     headingLead: 'Lima belas frekuensi,',
     headingAccent: 'tanpa',
+    headingEnd: 'batas.',
     subtext:
       'Geser melintasi stasiun bunyi dari Nusantara hingga panggung global. Semua hadir dalam katalog pencarian yang sama.',
     marqueeItems: [

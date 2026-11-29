@@ -84,6 +84,7 @@ export interface Dictionary {
     eyebrow: string;
     headingLead: string;
     headingAccent: string;
+    headingEnd: string;
     subtext: string;
     marqueeItems: string[];
     stations: WorldStation[];

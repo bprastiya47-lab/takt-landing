@@ -138,6 +138,7 @@ export const en: Dictionary = {
     eyebrow: '03 / WORLD GALLERY',
     headingLead: 'Fifteen frequencies,',
     headingAccent: 'no',
+    headingEnd: 'borders.',
     subtext:
       'Glide across sound stations from Indonesia to global stages — all reachable from the same search bar.',
     marqueeItems: [

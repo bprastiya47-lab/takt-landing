@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { I18nProvider, useI18n } from './lib/i18n';
 import { initLenis } from './lib/lenis';
@@ -9,6 +9,9 @@ import { Preloader } from './components/Preloader';
 import { Hero } from './sections/Hero';
 import { Manifesto } from './sections/Manifesto';
 import { Tracks } from './sections/Tracks';
+import { World } from './sections/World';
+
+const Demo = lazy(() => import('./sections/Demo'));
 
 function AppShell() {
   const { t } = useI18n();
@@ -46,6 +49,10 @@ function AppShell() {
         <Hero />
         <Manifesto />
         <Tracks />
+        <World />
+        <Suspense fallback={<div className="min-h-[420px] bg-[#0B0F0C]" />}>
+          <Demo />
+        </Suspense>
       </main>
     </div>
   );

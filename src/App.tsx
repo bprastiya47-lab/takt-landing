@@ -10,6 +10,9 @@ import { Hero } from './sections/Hero';
 import { Manifesto } from './sections/Manifesto';
 import { Tracks } from './sections/Tracks';
 import { World } from './sections/World';
+import { Download } from './sections/Download';
+import { Faq } from './sections/Faq';
+import { Footer } from './sections/Footer';
 
 const Demo = lazy(() => import('./sections/Demo'));
 
@@ -53,7 +56,10 @@ function AppShell() {
         <Suspense fallback={<div className="min-h-[420px] bg-[#0B0F0C]" />}>
           <Demo />
         </Suspense>
+        <Download />
+        <Faq />
       </main>
+      <Footer />
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { I18nProvider, useI18n } from './lib/i18n';
 import { initLenis } from './lib/lenis';
-import { gsap, prefersReducedMotion } from './lib/gsap';
+import { gsap, ScrollTrigger, prefersReducedMotion } from './lib/gsap';
 import { Cursor } from './components/Cursor';
 import { Nav } from './components/Nav';
 import { Preloader } from './components/Preloader';
@@ -10,19 +10,30 @@ import { Hero } from './sections/Hero';
 import { Manifesto } from './sections/Manifesto';
 import { Tracks } from './sections/Tracks';
 import { World } from './sections/World';
-import { Download } from './sections/Download';
-import { Faq } from './sections/Faq';
-import { Footer } from './sections/Footer';
 
 const Demo = lazy(() => import('./sections/Demo'));
+const Download = lazy(() =>
+  import('./sections/Download').then((m) => ({ default: m.Download })),
+);
+const Faq = lazy(() => import('./sections/Faq').then((m) => ({ default: m.Faq })));
+const Footer = lazy(() =>
+  import('./sections/Footer').then((m) => ({ default: m.Footer })),
+);
 
 function AppShell() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const grainRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     return initLenis();
   }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [locale]);
 
   useGSAP(() => {
     if (prefersReducedMotion() || !grainRef.current) return;
@@ -55,11 +66,13 @@ function AppShell() {
         <World />
         <Suspense fallback={<div className="min-h-[420px] bg-[#0B0F0C]" />}>
           <Demo />
+          <Download />
+          <Faq />
         </Suspense>
-        <Download />
-        <Faq />
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }

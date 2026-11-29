@@ -8,6 +8,7 @@ import { Nav } from './components/Nav';
 import { Preloader } from './components/Preloader';
 import { Hero } from './sections/Hero';
 import { Manifesto } from './sections/Manifesto';
+import { Tracks } from './sections/Tracks';
 
 function AppShell() {
   const { t } = useI18n();
@@ -44,6 +45,7 @@ function AppShell() {
       <main id="main-content" className="relative z-10">
         <Hero />
         <Manifesto />
+        <Tracks />
       </main>
     </div>
   );

@@ -11,6 +11,7 @@ export default defineConfig({
         manualChunks: {
           gsap: ['gsap', 'gsap/ScrollTrigger', '@gsap/react'],
           lenis: ['lenis'],
+          three: ['three'],
         },
       },
     },

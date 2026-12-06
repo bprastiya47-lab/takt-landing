@@ -1,10 +1,10 @@
-export const REPO_URL = 'https://github.com/bprastiya47-lab/takt-music';
+export const REPO_URL = 'https://github.com/bprastiya47-lab/klyx-music';
 export const RELEASES_PAGE_URL = `${REPO_URL}/releases/latest`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
-export const WEB_APP_URL = 'https://takt-music.vercel.app';
+export const WEB_APP_URL = 'https://klyxmusic.vercel.app/';
 
-const API_URL = 'https://api.github.com/repos/bprastiya47-lab/takt-music/releases/latest';
-const CACHE_KEY = 'takt_latest_release_v1';
+const API_URL = 'https://api.github.com/repos/bprastiya47-lab/klyx-music/releases/latest';
+const CACHE_KEY = 'klyx_latest_release_v7';
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 export interface ReleaseAssetInfo {
@@ -49,7 +49,10 @@ function formatBytes(bytes: number): string {
 function extractShaFromBody(body: string | undefined, assetName: string): string | undefined {
   if (!body) return undefined;
   const escaped = assetName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp(`([a-fA-F0-9]{64})[^\\n]*${escaped}|${escaped}[^\\n]*([a-fA-F0-9]{64})`, 'i');
+  const pattern = new RegExp(
+    `([a-fA-F0-9]{64})[^\\n]*${escaped}|${escaped}[^\\n]*([a-fA-F0-9]{64})`,
+    'i',
+  );
   const match = body.match(pattern);
   return match?.[1] || match?.[2] || undefined;
 }
@@ -70,7 +73,7 @@ function normalizeAsset(asset: GitHubAsset | undefined, body?: string): ReleaseA
 }
 
 export const FALLBACK_RELEASE: ReleaseData = {
-  version: '',
+  version: 'v7.0',
   publishedAt: '',
   htmlUrl: RELEASES_PAGE_URL,
   windows: null,
@@ -79,7 +82,6 @@ export const FALLBACK_RELEASE: ReleaseData = {
 };
 
 export async function fetchLatestRelease(signal?: AbortSignal): Promise<ReleaseData> {
-  // Check 10-minute sessionStorage cache first
   try {
     const raw = window.sessionStorage.getItem(CACHE_KEY);
     if (raw) {
@@ -104,11 +106,16 @@ export async function fetchLatestRelease(signal?: AbortSignal): Promise<ReleaseD
     const json = (await res.json()) as GitHubReleaseResponse;
     const assets = Array.isArray(json.assets) ? json.assets : [];
 
-    const exe = assets.find((a) => a.name.toLowerCase().endsWith('.exe'));
-    const apk = assets.find((a) => a.name.toLowerCase().endsWith('.apk'));
+    // Prioritize official KLYX-Setup-*.exe and KLYX-v*.apk, falling back to any .exe/.apk
+    const exe =
+      assets.find((a) => /^klyx-setup-.*\.exe$/i.test(a.name)) ??
+      assets.find((a) => a.name.toLowerCase().endsWith('.exe'));
+    const apk =
+      assets.find((a) => /^klyx-v.*\.apk$/i.test(a.name)) ??
+      assets.find((a) => a.name.toLowerCase().endsWith('.apk'));
 
     const data: ReleaseData = {
-      version: json.tag_name || '',
+      version: json.tag_name || 'v7.0',
       publishedAt: json.published_at || '',
       htmlUrl: json.html_url || RELEASES_PAGE_URL,
       windows: normalizeAsset(exe, json.body),

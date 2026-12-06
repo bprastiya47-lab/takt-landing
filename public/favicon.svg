@@ -1,5 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0B0F0C"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#C6F432" stroke-opacity="0.28" stroke-width="1.5"/>
-  <path d="M12 32H19L23.5 18L30 46L36.5 23L41 37L45 32H52" stroke="#C6F432" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="15" fill="#060606" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+  <!-- 4 sharp K-equalizer columns in #B8F21D -->
+  <rect x="12" y="17" width="4.5" height="30" rx="1" fill="#B8F21D" />
+  <rect x="19" y="27.5" width="4.5" height="9" rx="1" fill="#B8F21D" />
+  <rect x="25.5" y="22" width="4.5" height="7.5" rx="1" fill="#B8F21D" />
+  <rect x="25.5" y="34.5" width="4.5" height="7.5" rx="1" fill="#B8F21D" />
+  <rect x="32" y="17" width="4.5" height="7" rx="1" fill="#B8F21D" />
+  <rect x="32" y="40" width="4.5" height="7" rx="1" fill="#B8F21D" />
+  <!-- Two-tone X glyph (#FFFFFF + #B8F21D) -->
+  <path d="M40.5 18L53 46" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="square" />
+  <path d="M53 18L40.5 46" stroke="#B8F21D" stroke-width="3.6" stroke-linecap="square" />
 </svg>

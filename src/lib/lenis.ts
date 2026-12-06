@@ -23,13 +23,12 @@ export function initLenis(): () => void {
   }
 
   const lenis = new Lenis({
-    duration: 1.05,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    lerp: 0.085,
     orientation: 'vertical',
     gestureOrientation: 'vertical',
     smoothWheel: true,
     wheelMultiplier: 0.95,
-    touchMultiplier: 1.4,
+    touchMultiplier: 1.35,
   });
 
   lenisInstance = lenis;
@@ -79,7 +78,7 @@ export function resumeLenis() {
 
 export function scrollToTarget(target: string | number) {
   if (lenisInstance) {
-    lenisInstance.scrollTo(target, { offset: -24, duration: 1.1 });
+    lenisInstance.scrollTo(target, { offset: -64, duration: 1.0 });
   } else if (typeof target === 'string') {
     const el = document.querySelector(target);
     el?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });

@@ -1,28 +1,20 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
-import { useGSAP } from '@gsap/react';
+import { useCallback, useEffect, useState } from 'react';
 import { I18nProvider, useI18n } from './lib/i18n';
-import { initLenis } from './lib/lenis';
-import { gsap, ScrollTrigger, prefersReducedMotion } from './lib/gsap';
-import { Cursor } from './components/Cursor';
-import { Nav } from './components/Nav';
+import { initLenis, scrollToTarget } from './lib/lenis';
+import { ScrollTrigger } from './lib/gsap';
 import { Preloader } from './components/Preloader';
+import { Nav } from './components/Nav';
+import { IphoneGuideModal } from './components/IphoneGuideModal';
 import { Hero } from './sections/Hero';
-import { Manifesto } from './sections/Manifesto';
-import { Tracks } from './sections/Tracks';
-import { World } from './sections/World';
-
-const Demo = lazy(() => import('./sections/Demo'));
-const Download = lazy(() =>
-  import('./sections/Download').then((m) => ({ default: m.Download })),
-);
-const Faq = lazy(() => import('./sections/Faq').then((m) => ({ default: m.Faq })));
-const Footer = lazy(() =>
-  import('./sections/Footer').then((m) => ({ default: m.Footer })),
-);
+import { Download } from './sections/Download';
+import { Ecosystem } from './sections/Ecosystem';
+import { Footer } from './sections/Footer';
 
 function AppShell() {
   const { t, locale } = useI18n();
-  const grainRef = useRef<HTMLDivElement>(null);
+  const [replayTrigger, setReplayTrigger] = useState(0);
+  const [iosModalOpen, setIosModalOpen] = useState(false);
+  const [ecosystemIndex, setEcosystemIndex] = useState(0);
 
   useEffect(() => {
     return initLenis();
@@ -31,48 +23,52 @@ function AppShell() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 250);
+    }, 200);
     return () => window.clearTimeout(timer);
   }, [locale]);
 
-  useGSAP(() => {
-    if (prefersReducedMotion() || !grainRef.current) return;
-    gsap.to(grainRef.current, {
-      yPercent: 6,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: document.body,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
-      },
-    });
-  });
+  const handleSelectEcosystem = useCallback((index: number) => {
+    setEcosystemIndex(index);
+    scrollToTarget('#ecosystem');
+  }, []);
+
+  const handleOpenMigration = useCallback(() => {
+    setEcosystemIndex(4); // Index 4 = Peralihan TAKT -> KLYX
+    scrollToTarget('#ecosystem');
+  }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#0B0F0C] text-[#EDEBE3]">
+    <div className="relative min-h-screen bg-[#000000] text-[#F5F5F7]">
       <a href="#main-content" className="skip-link">
         {t.skipLink}
       </a>
-      <Preloader />
-      <Cursor />
-      <div ref={grainRef} className="film-grain" aria-hidden="true" />
-      <div className="studio-vignette" aria-hidden="true" />
-      <Nav />
-      <main id="main-content" className="relative z-10">
-        <Hero />
-        <Manifesto />
-        <Tracks />
-        <World />
-        <Suspense fallback={<div className="min-h-[420px] bg-[#0B0F0C]" />}>
-          <Demo />
-          <Download />
-          <Faq />
-        </Suspense>
+
+      <Preloader replayTrigger={replayTrigger} />
+
+      <Nav onReplayIntro={() => setReplayTrigger((n) => n + 1)} />
+
+      <main id="main-content">
+        <Hero
+          onOpenMigration={handleOpenMigration}
+          onSelectEcosystem={handleSelectEcosystem}
+        />
+        <Download onOpenIosGuide={() => setIosModalOpen(true)} />
+        <Ecosystem
+          activeIndex={ecosystemIndex}
+          onChangeIndex={setEcosystemIndex}
+        />
       </main>
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
+
+      <Footer
+        onOpenIosGuide={() => setIosModalOpen(true)}
+        onOpenMigration={handleOpenMigration}
+        onSelectEcosystem={handleSelectEcosystem}
+      />
+
+      <IphoneGuideModal
+        open={iosModalOpen}
+        onClose={() => setIosModalOpen(false)}
+      />
     </div>
   );
 }

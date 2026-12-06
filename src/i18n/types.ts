@@ -1,27 +1,33 @@
 export type Locale = 'id' | 'en';
 
-export interface TrackItem {
-  number: string;
-  code: string;
+export type HeroSlideId = 'mobile' | 'desktop' | 'cam';
+
+export interface HeroSlideCopy {
+  id: HeroSlideId;
+  device: 'phone' | 'laptop';
+  screenVariant: 'player' | 'desktop' | 'cam';
+  backdropWord: string;
   title: string;
-  accentWord: string;
-  description: string;
-  proof: string;
-  shotPath: string;
+  subtitle: string;
+  primaryCta: string;
+  secondaryCta: string;
 }
 
-export interface WorldStation {
+export interface StripItemCopy {
   id: string;
-  name: string;
-  region: string;
-  freq: string;
-  seed: number;
-  note: string;
+  label: string;
+  isNew?: boolean;
+  targetSlide?: HeroSlideId;
+  targetSection?: string;
+  targetEcosystemIndex?: number;
 }
 
-export interface FaqItem {
-  q: string;
-  a: string;
+export interface EcosystemItemCopy {
+  id: string;
+  title: string;
+  summary: string;
+  detail: string;
+  specs: string[];
 }
 
 export interface Dictionary {
@@ -31,153 +37,122 @@ export interface Dictionary {
   };
   skipLink: string;
   nav: {
-    about: string;
-    features: string;
+    overview: string;
+    lineup: string;
+    ecosystem: string;
+    webApp: string;
+    replayIntro: string;
     download: string;
-    faq: string;
-    cta: string;
     menuOpen: string;
     menuClose: string;
-    switchLang: string;
   };
-  cursor: {
-    download: string;
-    play: string;
-    stop: string;
-    explore: string;
-    open: string;
+  rebrandRibbon: {
+    text: string;
+    cta: string;
+  };
+  preloader: {
+    caption: string;
+    skipHint: string;
   };
   hero: {
-    eyebrow: string;
-    line1: string;
-    line2Accent: string;
-    line2Rest: string;
-    subtext: string;
-    primaryCta: string;
-    secondaryCta: string;
-    signalLabel: string;
-    signalTitle: string;
-    signalPlay: string;
-    signalStop: string;
-    signalPlaying: string;
-    platforms: string;
-    scrollLabel: string;
-  };
-  manifesto: {
-    eyebrow: string;
-    statement: string;
-    metrics: Array<{
-      value: number;
-      suffix: string;
-      label: string;
-      detail: string;
-    }>;
-  };
-  tracks: {
-    eyebrow: string;
-    headingLead: string;
-    headingAccent: string;
-    headingEnd: string;
-    items: TrackItem[];
-  };
-  world: {
-    eyebrow: string;
-    headingLead: string;
-    headingAccent: string;
-    headingEnd: string;
-    subtext: string;
-    marqueeItems: string[];
-    stations: WorldStation[];
-  };
-  demo: {
-    eyebrow: string;
-    headingLead: string;
-    headingAccent: string;
-    subtext: string;
-    startBtn: string;
-    stopBtn: string;
-    resetBtn: string;
-    statusIdle: string;
-    statusActive: string;
-    presetsLabel: string;
-    presets: {
-      flat: string;
-      warm: string;
-      vocal: string;
-      night: string;
-    };
-    bands: Array<{ freq: string; label: string }>;
-    note: string;
+    brandTitle: string;
+    tagline: string;
+    strip: StripItemCopy[];
+    slides: HeroSlideCopy[];
+    dragHint: string;
+    pauseLabel: string;
+    playLabel: string;
+    slideAria: string;
+    webglFallbackNote: string;
   };
   download: {
-    eyebrow: string;
-    headingLead: string;
-    headingAccent: string;
-    subtext: string;
-    detectedPrefix: string;
-    versionLabel: string;
-    sizeLabel: string;
-    dateLabel: string;
-    checksumLabel: string;
-    fallbackLabel: string;
-    loadingRelease: string;
-    primaryLabels: {
-      android: string;
-      windows: string;
-      ios: string;
-      other: string;
-    };
+    title: string;
+    subtitle: string;
+    latestLabel: string;
+    recommended: string;
+    loadingSize: string;
+    versionFallback: string;
+    shaShow: string;
+    shaHide: string;
+    shaCopy: string;
+    shaCopied: string;
+    shaFallback: string;
     cards: {
       android: {
-        title: string;
-        badge: string;
-        desc: string;
+        name: string;
+        tagline: string;
+        format: string;
         cta: string;
-        guideTitle: string;
-        guideSteps: string[];
-        warning: string;
+        meta: string[];
       };
       windows: {
-        title: string;
-        badge: string;
-        desc: string;
+        name: string;
+        tagline: string;
+        format: string;
         cta: string;
-        noteTitle: string;
-        noteBody: string;
+        meta: string[];
       };
-      ios: {
-        title: string;
-        badge: string;
-        desc: string;
-        ctaIos: string;
-        ctaBrowser: string;
-        guideBtn: string;
+      web: {
+        name: string;
+        tagline: string;
+        format: string;
+        cta: string;
+        iosGuideCta: string;
+        meta: string[];
       };
     };
+    verificationNote: string;
+    releasesLink: string;
     iosModal: {
       eyebrow: string;
       title: string;
       subtext: string;
-      steps: Array<{ num: string; title: string; desc: string }>;
-      openWebApp: string;
       close: string;
+      openWebApp: string;
+      steps: {
+        num: string;
+        title: string;
+        desc: string;
+      }[];
     };
   };
-  faq: {
-    eyebrow: string;
-    headingLead: string;
-    headingAccent: string;
-    items: FaqItem[];
+  ecosystem: {
+    title: string;
+    subtitle: string;
+    items: EcosystemItemCopy[];
+    stageCaptions: {
+      sync: string;
+      dsp: string;
+      cam: string;
+      guest: string;
+      migration: string;
+    };
   };
   footer: {
-    tagline: string;
-    links: {
-      github: string;
-      webapp: string;
-      releases: string;
-      issues: string;
+    footnotes: string[];
+    columns: {
+      platform: {
+        title: string;
+        android: string;
+        windows: string;
+        web: string;
+        iphoneGuide: string;
+      };
+      ecosystem: {
+        title: string;
+        mobile: string;
+        desktop: string;
+        cam: string;
+        studio: string;
+      };
+      trust: {
+        title: string;
+        releases: string;
+        migration: string;
+        issues: string;
+        source: string;
+      };
     };
-    legal: string;
-    backToTop: string;
+    copyright: string;
   };
 }

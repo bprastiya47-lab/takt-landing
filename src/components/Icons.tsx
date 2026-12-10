@@ -12,64 +12,71 @@ const baseProps: IconProps = {
 };
 
 /**
- * Official KLYX Brand Mark:
- * 4 sharp #B8F21D equalizer columns forming the letter K + two-tone X (#FFFFFF + #B8F21D)
+ * Official ReFourX Brand Tile Mark:
+ * Matte Obsidian (#0B0F0C) tile with sharp two-tone geometric X (#F4F7F4 + #C4F135) and #0B0F0C intersection cutout
  */
-export function KlyxLogoMark({ className = 'h-7 w-7', ...props }: IconProps) {
+export function RefourxLogoMark({ className = 'h-7 w-7', ...props }: IconProps) {
   return (
     <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true" {...props}>
-      <rect width="64" height="64" rx="14" fill="#060606" />
-      <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.75" stroke="#FFFFFF" strokeOpacity="0.12" strokeWidth="1.5" />
-      {/* 4 sharp K-equalizer columns */}
-      <rect x="12" y="17" width="4.4" height="30" rx="0.8" fill="#B8F21D" />
-      <rect x="19" y="27.5" width="4.4" height="9" rx="0.8" fill="#B8F21D" />
-      <rect x="25.6" y="22" width="4.4" height="7.5" rx="0.8" fill="#B8F21D" />
-      <rect x="25.6" y="34.5" width="4.4" height="7.5" rx="0.8" fill="#B8F21D" />
-      <rect x="32.2" y="17" width="4.4" height="7" rx="0.8" fill="#B8F21D" />
-      <rect x="32.2" y="40" width="4.4" height="7" rx="0.8" fill="#B8F21D" />
-      {/* Two-tone X glyph (#FFFFFF + #B8F21D) */}
-      <path d="M40.8 18L53 46" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="square" />
-      <path d="M53 18L40.8 46" stroke="#B8F21D" strokeWidth="3.5" strokeLinecap="square" />
+      <rect width="64" height="64" rx="15" fill="#0B0F0C" />
+      <rect
+        x="1.25"
+        y="1.25"
+        width="61.5"
+        height="61.5"
+        rx="13.75"
+        stroke="#F4F7F4"
+        strokeOpacity="0.14"
+        strokeWidth="1.5"
+      />
+      <polygon points="15,14 24.5,14 49,50 39.5,50" fill="#F4F7F4" />
+      <polygon points="41.5,14 52,14 22.5,50 12,50" fill="#0B0F0C" />
+      <polygon points="39.5,14 49,14 24.5,50 15,50" fill="#C4F135" />
     </svg>
   );
 }
 
 /**
- * Official KLYX Inline Wordmark: 4 K-equalizer bars + crisp K L Y + two-tone X
+ * Standalone Sharp Two-Tone Geometric X Glyph (#F4F7F4 + #C4F135 with #0B0F0C intersection cutout)
  */
-export function KlyxWordmark({ className = 'h-5 w-auto', ...props }: IconProps) {
-  return (
-    <svg viewBox="0 0 132 32" fill="none" className={className} aria-hidden="true" {...props}>
-      {/* 4 sharp K-equalizer columns */}
-      <rect x="0" y="5" width="3.5" height="22" rx="0.6" fill="#B8F21D" />
-      <rect x="5.5" y="12.5" width="3.5" height="7" rx="0.6" fill="#B8F21D" />
-      <rect x="11" y="8.5" width="3.5" height="5.5" rx="0.6" fill="#B8F21D" />
-      <rect x="11" y="18" width="3.5" height="5.5" rx="0.6" fill="#B8F21D" />
-      <rect x="16.5" y="5" width="3.5" height="5" rx="0.6" fill="#B8F21D" />
-      <rect x="16.5" y="22" width="3.5" height="5" rx="0.6" fill="#B8F21D" />
-
-      {/* Crisp geometric K */}
-      <path d="M31 6V26M44.5 6L33.5 16L45 26" stroke="#F5F5F7" strokeWidth="2.8" strokeLinecap="square" strokeLinejoin="miter" />
-      {/* Crisp geometric L */}
-      <path d="M54 6V26H66.5" stroke="#F5F5F7" strokeWidth="2.8" strokeLinecap="square" strokeLinejoin="miter" />
-      {/* Crisp geometric Y */}
-      <path d="M74 6L82.5 16.8L91 6M82.5 16.8V26" stroke="#F5F5F7" strokeWidth="2.8" strokeLinecap="square" strokeLinejoin="miter" />
-      {/* Two-tone X (#FFFFFF + #B8F21D) */}
-      <path d="M101.5 6.5L118.5 25.5" stroke="#FFFFFF" strokeWidth="3.1" strokeLinecap="square" />
-      <path d="M118.5 6.5L101.5 25.5" stroke="#B8F21D" strokeWidth="3.1" strokeLinecap="square" />
-    </svg>
-  );
-}
-
-/**
- * Standalone Two-tone X Glyph for Intro Phase 1 & 2
- */
-export function KlyxXGlyph({ className = 'h-12 w-12', ...props }: IconProps) {
+export function RefourxXGlyph({ className = 'h-10 w-10', ...props }: IconProps) {
   return (
     <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true" {...props}>
-      <path d="M7 7L33 33" stroke="#FFFFFF" strokeWidth="4.6" strokeLinecap="square" />
-      <path d="M33 7L7 33" stroke="#B8F21D" strokeWidth="4.6" strokeLinecap="square" />
+      <polygon points="4.5,4 13.5,4 35.5,36 26.5,36" fill="#F4F7F4" />
+      <polygon points="28.5,4 38.2,4 11.5,36 1.8,36" fill="#0B0F0C" />
+      <polygon points="26.5,4 35.5,4 13.5,36 4.5,36" fill="#C4F135" />
     </svg>
+  );
+}
+
+/**
+ * Official ReFourX Inline Wordmark: Crisp ReFour + signature two-tone geometric X
+ */
+export function RefourxWordmark({
+  className = '',
+  size = 'md',
+}: {
+  className?: string;
+  size?: 'sm' | 'md';
+}) {
+  const isSmall = size === 'sm';
+  return (
+    <span
+      className={`inline-flex items-center select-none whitespace-nowrap ${
+        isSmall ? 'gap-[1px]' : 'gap-[2px]'
+      } ${className}`}
+    >
+      <span
+        className={`font-extrabold leading-none tracking-[-0.045em] text-[#F4F7F4] ${
+          isSmall ? 'text-[16px]' : 'text-[19px] sm:text-[20px]'
+        }`}
+      >
+        ReFour
+      </span>
+      <RefourxXGlyph
+        className={isSmall ? 'h-[15px] w-[15px] translate-y-[0.5px]' : 'h-[18px] w-[18px] translate-y-[0.5px] sm:h-[19px] sm:w-[19px]'}
+      />
+    </span>
   );
 }
 
@@ -170,6 +177,18 @@ export function IconLaptop(props: IconProps) {
   );
 }
 
+export function IconVoiceWave(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" {...baseProps} {...props}>
+      <path d="M4 10v4" />
+      <path d="M8 7v10" />
+      <path d="M12 4.5v15" />
+      <path d="M16 7.5v9" />
+      <path d="M20 10.5v3" />
+    </svg>
+  );
+}
+
 export function IconCamera(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" {...baseProps} {...props}>
@@ -195,9 +214,9 @@ export function IconSliders(props: IconProps) {
       <path d="M5 19V5" />
       <path d="M12 19V5" />
       <path d="M19 19V5" />
-      <circle cx="5" cy="13" r="2" fill="#000000" />
-      <circle cx="12" cy="9" r="2" fill="#000000" />
-      <circle cx="19" cy="15" r="2" fill="#000000" />
+      <circle cx="5" cy="13" r="2" fill="#0B0F0C" />
+      <circle cx="12" cy="9" r="2" fill="#0B0F0C" />
+      <circle cx="19" cy="15" r="2" fill="#0B0F0C" />
     </svg>
   );
 }

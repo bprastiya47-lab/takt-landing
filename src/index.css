@@ -4,25 +4,25 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #000000;
-  --color-stage: #0A0A0C;
-  --color-surface: #0B0B0D;
-  --color-elevated: #141416;
-  --color-ivory: #F5F5F7;
-  --color-ash: #86868B;
-  --color-klyx: #B8F21D;
+  --color-canvas: #0B0F0C;
+  --color-stage: #0F1410;
+  --color-surface: #121713;
+  --color-elevated: #141815;
+  --color-ivory: #F4F7F4;
+  --color-ash: #8E9890;
+  --color-refourx: #C4F135;
 }
 
 :root {
-  --canvas: #000000;
-  --stage: #0A0A0C;
-  --surface: #0B0B0D;
-  --elevated: #141416;
-  --ivory: #F5F5F7;
-  --ash: #86868B;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-hover: rgba(255, 255, 255, 0.16);
-  --klyx: #B8F21D;
+  --canvas: #0B0F0C;
+  --stage: #0F1410;
+  --surface: #121713;
+  --elevated: #141815;
+  --ivory: #F4F7F4;
+  --ash: #8E9890;
+  --hairline: rgba(244, 247, 244, 0.08);
+  --hairline-hover: rgba(244, 247, 244, 0.16);
+  --refourx: #C4F135;
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -45,7 +45,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid var(--ivory);
+    outline: 2px solid var(--refourx);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -57,10 +57,10 @@
   top: -100px;
   left: 1rem;
   z-index: 120;
-  background: var(--ivory);
+  background: var(--refourx);
   color: var(--canvas);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.625rem 1.125rem;
   border-radius: 9999px;
   transition: top 0.2s var(--ease-apple);
@@ -69,7 +69,7 @@
   top: 1rem;
 }
 
-/* Tactile Apple-style buttons */
+/* Tactile micro-interactions */
 .btn-tactile {
   transition:
     transform 180ms var(--ease-apple),
@@ -86,9 +86,9 @@
 .hero-metallic-word {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.08) 46%,
-    rgba(255, 255, 255, 0.015) 100%
+    rgba(244, 247, 244, 0.14) 0%,
+    rgba(196, 241, 53, 0.06) 48%,
+    rgba(244, 247, 244, 0.012) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -107,11 +107,11 @@
   display: none;
 }
 
-/* GPU-only KLYX intro animation helpers */
-@keyframes klyxXSnap {
+/* GPU-only ReFourX intro animation helpers */
+@keyframes refourxXSnap {
   0% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(1.22);
+    transform: translate3d(0, 0, 0) scale(1.24);
   }
   100% {
     opacity: 1;
@@ -119,8 +119,8 @@
   }
 }
 
-.klyx-intro-snap {
-  animation: klyxXSnap 520ms var(--ease-apple) forwards;
+.refourx-intro-snap {
+  animation: refourxXSnap 440ms var(--ease-apple) forwards;
 }
 
 /* Accordion smooth height grid */
@@ -143,7 +143,7 @@
 @media (prefers-reduced-motion: reduce) {
   .btn-tactile,
   .accordion-panel,
-  .klyx-intro-snap {
+  .refourx-intro-snap {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }

@@ -1,7 +1,7 @@
 /**
- * KLYX v7.0 Analog Synth Chime (F#m11)
+ * ReFourX v12.1 Analog Synth Chime (F#m11)
  * Phase 1 (0ms): Sub-bass thump 82Hz -> 46Hz
- * Phase 2 (520ms): Warm F#m11 chord (F#3, C#4, E4, G#4, B4) through lowpass sweep 1800Hz -> 420Hz
+ * Phase 2 (480ms): Warm F#m11 chord (F#3, C#4, E4, G#4, B4) through lowpass sweep 1800Hz -> 420Hz
  */
 
 let sharedCtx: AudioContext | null = null;

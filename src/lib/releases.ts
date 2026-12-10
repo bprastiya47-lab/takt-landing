@@ -1,10 +1,10 @@
 export const REPO_URL = 'https://github.com/bprastiya47-lab/klyx-music';
-export const RELEASES_PAGE_URL = `${REPO_URL}/releases/latest`;
-export const ISSUES_URL = `${REPO_URL}/issues`;
-export const WEB_APP_URL = 'https://klyxmusic.vercel.app/';
+export const RELEASES_PAGE_URL = 'https://github.com/bprastiya47-lab/klyx-music/releases/latest';
+export const ISSUES_URL = 'https://github.com/bprastiya47-lab/klyx-music/issues';
+export const API_URL = 'https://api.github.com/repos/bprastiya47-lab/klyx-music/releases/latest';
+export const WEB_APP_URL = 'https://refourx.vercel.app/';
 
-const API_URL = 'https://api.github.com/repos/bprastiya47-lab/klyx-music/releases/latest';
-const CACHE_KEY = 'klyx_latest_release_v7';
+const CACHE_KEY = 'refourx_latest_release_v12';
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 export interface ReleaseAssetInfo {
@@ -46,23 +46,55 @@ function formatBytes(bytes: number): string {
   return `${Math.round(bytes / 1024)} KB`;
 }
 
-function extractShaFromBody(body: string | undefined, assetName: string): string | undefined {
+function extractShaFromDigest(digest: string | null | undefined): string | undefined {
+  if (!digest) return undefined;
+  const trimmed = digest.trim();
+  const prefixed = trimmed.match(/^sha256:([a-fA-F0-9]{64})$/i);
+  if (prefixed?.[1]) return prefixed[1].toLowerCase();
+  const raw = trimmed.match(/^([a-fA-F0-9]{64})$/);
+  if (raw?.[1]) return raw[1].toLowerCase();
+  return undefined;
+}
+
+function extractShaFromBody(
+  body: string | undefined,
+  assetName: string,
+  platform: 'android' | 'windows',
+): string | undefined {
   if (!body) return undefined;
+
   const escaped = assetName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp(
+  const exactLinePattern = new RegExp(
     `([a-fA-F0-9]{64})[^\\n]*${escaped}|${escaped}[^\\n]*([a-fA-F0-9]{64})`,
     'i',
   );
-  const match = body.match(pattern);
-  return match?.[1] || match?.[2] || undefined;
+  const exactMatch = body.match(exactLinePattern);
+  if (exactMatch?.[1] || exactMatch?.[2]) {
+    return (exactMatch[1] || exactMatch[2]).toLowerCase();
+  }
+
+  // Secondary check: match by extension or platform label near a 64-char SHA-256 hex digest
+  const extHint = platform === 'android' ? '(?:\\.apk|android)' : '(?:\\.exe|windows|setup)';
+  const loosePattern = new RegExp(
+    `(?:${extHint})[^\\n]{0,80}?([a-fA-F0-9]{64})|([a-fA-F0-9]{64})[^\\n]{0,80}?(?:${extHint})`,
+    'i',
+  );
+  const looseMatch = body.match(loosePattern);
+  if (looseMatch?.[1] || looseMatch?.[2]) {
+    return (looseMatch[1] || looseMatch[2]).toLowerCase();
+  }
+
+  return undefined;
 }
 
-function normalizeAsset(asset: GitHubAsset | undefined, body?: string): ReleaseAssetInfo | null {
+function normalizeAsset(
+  asset: GitHubAsset | undefined,
+  platform: 'android' | 'windows',
+  body?: string,
+): ReleaseAssetInfo | null {
   if (!asset) return null;
-  const digestSha = asset.digest?.startsWith('sha256:')
-    ? asset.digest.replace('sha256:', '')
-    : undefined;
-  const sha256 = digestSha || extractShaFromBody(body, asset.name);
+  const digestSha = extractShaFromDigest(asset.digest);
+  const sha256 = digestSha || extractShaFromBody(body, asset.name, platform);
   return {
     name: asset.name,
     url: asset.browser_download_url,
@@ -72,8 +104,24 @@ function normalizeAsset(asset: GitHubAsset | undefined, body?: string): ReleaseA
   };
 }
 
+function pickAndroidApk(assets: GitHubAsset[]): GitHubAsset | undefined {
+  return (
+    assets.find((a) => /^refourx-v.*\.apk$/i.test(a.name)) ??
+    assets.find((a) => /refourx.*\.apk$/i.test(a.name)) ??
+    assets.find((a) => /\.apk$/i.test(a.name))
+  );
+}
+
+function pickWindowsExe(assets: GitHubAsset[]): GitHubAsset | undefined {
+  return (
+    assets.find((a) => /^refourx-setup-.*\.exe$/i.test(a.name)) ??
+    assets.find((a) => /setup.*\.exe$/i.test(a.name)) ??
+    assets.find((a) => /\.exe$/i.test(a.name))
+  );
+}
+
 export const FALLBACK_RELEASE: ReleaseData = {
-  version: 'v7.0',
+  version: 'v12.1',
   publishedAt: '',
   htmlUrl: RELEASES_PAGE_URL,
   windows: null,
@@ -106,20 +154,15 @@ export async function fetchLatestRelease(signal?: AbortSignal): Promise<ReleaseD
     const json = (await res.json()) as GitHubReleaseResponse;
     const assets = Array.isArray(json.assets) ? json.assets : [];
 
-    // Prioritize official KLYX-Setup-*.exe and KLYX-v*.apk, falling back to any .exe/.apk
-    const exe =
-      assets.find((a) => /^klyx-setup-.*\.exe$/i.test(a.name)) ??
-      assets.find((a) => a.name.toLowerCase().endsWith('.exe'));
-    const apk =
-      assets.find((a) => /^klyx-v.*\.apk$/i.test(a.name)) ??
-      assets.find((a) => a.name.toLowerCase().endsWith('.apk'));
+    const apk = pickAndroidApk(assets);
+    const exe = pickWindowsExe(assets);
 
     const data: ReleaseData = {
-      version: json.tag_name || 'v7.0',
+      version: json.tag_name || FALLBACK_RELEASE.version,
       publishedAt: json.published_at || '',
       htmlUrl: json.html_url || RELEASES_PAGE_URL,
-      windows: normalizeAsset(exe, json.body),
-      android: normalizeAsset(apk, json.body),
+      windows: normalizeAsset(exe, 'windows', json.body),
+      android: normalizeAsset(apk, 'android', json.body),
       isFallback: false,
     };
 

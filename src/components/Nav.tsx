@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useI18n } from '../lib/i18n';
 import { scrollToTarget } from '../lib/lenis';
 import { WEB_APP_URL } from '../lib/releases';
-import { IconClose, IconMenu, IconPlay, KlyxWordmark } from './Icons';
+import { IconClose, IconMenu, IconPlay, RefourxWordmark } from './Icons';
 
 interface NavProps {
   onReplayIntro: () => void;
@@ -38,28 +38,28 @@ export function Nav({ onReplayIntro }: NavProps) {
     <header
       className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
         scrolled
-          ? 'border-b border-white/[0.08] bg-[#000000]/82 backdrop-blur-xl'
-          : 'border-b border-white/[0.06] bg-[#000000]/95'
+          ? 'border-b border-[#F4F7F4]/[0.08] bg-[#0B0F0C]/88 backdrop-blur-xl'
+          : 'border-b border-[#F4F7F4]/[0.06] bg-[#0B0F0C]/96'
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
-        {/* Zone 1: Official KLYX Wordmark */}
+      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8">
+        {/* Zone 1: Official ReFourX Wordmark */}
         <a
           href="#overview"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('#overview');
           }}
-          aria-label="KLYX Music"
+          aria-label="ReFourX"
           className="inline-flex min-h-[44px] shrink-0 items-center py-2 transition-opacity hover:opacity-85"
         >
-          <KlyxWordmark className="h-[18px] w-auto sm:h-[20px]" />
+          <RefourxWordmark />
         </a>
 
         {/* Zone 2: 4 Clean Single-Line Nav Links */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-7 text-[13px] font-medium text-[#86868B] md:flex"
+          className="hidden items-center gap-7 text-[13px] font-medium text-[#8E9890] md:flex"
         >
           <a
             href="#overview"
@@ -67,7 +67,7 @@ export function Nav({ onReplayIntro }: NavProps) {
               e.preventDefault();
               handleNavClick('#overview');
             }}
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F5F5F7]"
+            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F7F4]"
           >
             {t.nav.overview}
           </a>
@@ -77,7 +77,7 @@ export function Nav({ onReplayIntro }: NavProps) {
               e.preventDefault();
               handleNavClick('#download');
             }}
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F5F5F7]"
+            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F7F4]"
           >
             {t.nav.lineup}
           </a>
@@ -87,7 +87,7 @@ export function Nav({ onReplayIntro }: NavProps) {
               e.preventDefault();
               handleNavClick('#ecosystem');
             }}
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F5F5F7]"
+            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F7F4]"
           >
             {t.nav.ecosystem}
           </a>
@@ -95,39 +95,39 @@ export function Nav({ onReplayIntro }: NavProps) {
             href={WEB_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F5F5F7]"
+            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F7F4]"
           >
             {t.nav.webApp}
           </a>
         </nav>
 
-        {/* Zone 3: Replay Intro, Language Toggle, Crisp Ivory Download Pill */}
+        {/* Zone 3: Replay Intro, Language Toggle, Acid Lime Download CTA */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onReplayIntro}
-            className="btn-tactile hidden min-h-[34px] items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1.5 text-[12px] font-medium whitespace-nowrap text-[#A1A1A6] hover:border-white/[0.2] hover:text-[#F5F5F7] sm:inline-flex"
+            className="btn-tactile hidden min-h-[34px] items-center gap-1.5 rounded-full border border-[#F4F7F4]/[0.1] bg-[#121713] px-3 py-1.5 text-[12px] font-medium whitespace-nowrap text-[#A7B0A9] hover:border-[#F4F7F4]/[0.22] hover:text-[#F4F7F4] sm:inline-flex"
             aria-label={t.nav.replayIntro}
           >
-            <IconPlay className="h-2.5 w-2.5 text-[#F5F5F7]" />
+            <IconPlay className="h-2.5 w-2.5 text-[#C4F135]" />
             <span>{t.nav.replayIntro}</span>
           </button>
 
           <button
             type="button"
             onClick={toggleLocale}
-            className="btn-tactile inline-flex min-h-[34px] items-center rounded-full px-2.5 py-1.5 font-mono text-[11px] font-medium tracking-wider whitespace-nowrap text-[#86868B] hover:text-[#F5F5F7]"
+            className="btn-tactile inline-flex min-h-[34px] items-center rounded-full px-2.5 py-1.5 font-mono text-[11px] font-medium tracking-wider whitespace-nowrap text-[#8E9890] hover:text-[#F4F7F4]"
             aria-label={locale === 'id' ? 'Switch language to English' : 'Ganti bahasa ke Indonesia'}
           >
-            <span className={locale === 'id' ? 'text-[#F5F5F7]' : 'text-[#86868B]'}>ID</span>
-            <span className="mx-1 text-white/25">/</span>
-            <span className={locale === 'en' ? 'text-[#F5F5F7]' : 'text-[#86868B]'}>EN</span>
+            <span className={locale === 'id' ? 'text-[#F4F7F4]' : 'text-[#8E9890]'}>ID</span>
+            <span className="mx-1 text-[#F4F7F4]/25">/</span>
+            <span className={locale === 'en' ? 'text-[#F4F7F4]' : 'text-[#8E9890]'}>EN</span>
           </button>
 
           <button
             type="button"
             onClick={() => handleNavClick('#download')}
-            className="btn-tactile inline-flex min-h-[34px] items-center justify-center rounded-full bg-[#F5F5F7] px-4 py-1.5 text-[12px] font-semibold whitespace-nowrap text-[#000000] hover:bg-white"
+            className="btn-tactile inline-flex min-h-[34px] items-center justify-center rounded-full bg-[#C4F135] px-4 py-1.5 text-[12px] font-bold whitespace-nowrap text-[#0B0F0C] hover:bg-[#d2f755]"
           >
             {t.nav.download}
           </button>
@@ -137,7 +137,7 @@ export function Nav({ onReplayIntro }: NavProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.menuClose : t.nav.menuOpen}
-            className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-[#F5F5F7] md:hidden"
+            className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-[#F4F7F4] md:hidden"
           >
             {mobileOpen ? <IconClose className="h-5 w-5" /> : <IconMenu className="h-5 w-5" />}
           </button>
@@ -146,15 +146,15 @@ export function Nav({ onReplayIntro }: NavProps) {
 
       {/* Mobile Navigation Sheet */}
       {mobileOpen && (
-        <div className="border-t border-white/[0.08] bg-[#0B0B0D] px-5 pb-6 pt-3 md:hidden">
-          <div className="flex flex-col divide-y divide-white/[0.06] text-[15px] font-medium">
+        <div className="border-t border-[#F4F7F4]/[0.08] bg-[#121713] px-5 pb-6 pt-3 md:hidden">
+          <div className="flex flex-col divide-y divide-[#F4F7F4]/[0.06] text-[15px] font-medium">
             <a
               href="#overview"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick('#overview');
               }}
-              className="flex min-h-[48px] items-center text-[#F5F5F7]"
+              className="flex min-h-[48px] items-center text-[#F4F7F4]"
             >
               {t.nav.overview}
             </a>
@@ -164,7 +164,7 @@ export function Nav({ onReplayIntro }: NavProps) {
                 e.preventDefault();
                 handleNavClick('#download');
               }}
-              className="flex min-h-[48px] items-center text-[#F5F5F7]"
+              className="flex min-h-[48px] items-center text-[#F4F7F4]"
             >
               {t.nav.lineup}
             </a>
@@ -174,7 +174,7 @@ export function Nav({ onReplayIntro }: NavProps) {
                 e.preventDefault();
                 handleNavClick('#ecosystem');
               }}
-              className="flex min-h-[48px] items-center text-[#F5F5F7]"
+              className="flex min-h-[48px] items-center text-[#F4F7F4]"
             >
               {t.nav.ecosystem}
             </a>
@@ -183,7 +183,7 @@ export function Nav({ onReplayIntro }: NavProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] items-center text-[#F5F5F7]"
+              className="flex min-h-[48px] items-center text-[#F4F7F4]"
             >
               {t.nav.webApp}
             </a>
@@ -193,9 +193,9 @@ export function Nav({ onReplayIntro }: NavProps) {
                 setMobileOpen(false);
                 onReplayIntro();
               }}
-              className="flex min-h-[48px] items-center gap-2 text-left text-[#86868B]"
+              className="flex min-h-[48px] items-center gap-2 text-left text-[#8E9890]"
             >
-              <IconPlay className="h-3 w-3 text-[#F5F5F7]" />
+              <IconPlay className="h-3 w-3 text-[#C4F135]" />
               <span>{t.nav.replayIntro}</span>
             </button>
           </div>

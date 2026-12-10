@@ -1,7 +1,7 @@
 import { useI18n } from '../lib/i18n';
 import { scrollToTarget } from '../lib/lenis';
 import { ISSUES_URL, RELEASES_PAGE_URL, REPO_URL, WEB_APP_URL } from '../lib/releases';
-import { KlyxWordmark } from '../components/Icons';
+import { RefourxWordmark } from '../components/Icons';
 
 interface FooterProps {
   onOpenIosGuide: () => void;
@@ -17,20 +17,20 @@ export function Footer({
   const { locale, toggleLocale, t } = useI18n();
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#000000] text-[#86868B]">
+    <footer className="border-t border-[#F4F7F4]/[0.08] bg-[#0B0F0C] text-[#8E9890]">
       <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-16">
-        {/* Honest Numbered Apple-Style Footnotes */}
-        <div className="space-y-2.5 border-b border-white/[0.08] pb-8 text-[12px] leading-relaxed text-[#86868B]">
+        {/* Numbered Editorial Footnotes */}
+        <div className="space-y-2.5 border-b border-[#F4F7F4]/[0.08] pb-8 text-[12px] leading-relaxed text-[#8E9890]">
           {t.footer.footnotes.map((note) => (
             <p key={note}>{note}</p>
           ))}
         </div>
 
-        {/* Multi-Column Apple Directory */}
+        {/* Multi-Column Directory */}
         <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-3">
           {/* Column 1: Platform */}
           <div>
-            <h3 className="text-[12px] font-semibold text-[#F5F5F7]">
+            <h3 className="text-[12px] font-semibold text-[#F4F7F4]">
               {t.footer.columns.platform.title}
             </h3>
             <ul className="mt-4 space-y-2.5 text-[13px]">
@@ -38,7 +38,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={() => scrollToTarget('#download')}
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
                   {t.footer.columns.platform.android}
                 </button>
@@ -47,7 +47,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={() => scrollToTarget('#download')}
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
                   {t.footer.columns.platform.windows}
                 </button>
@@ -57,7 +57,7 @@ export function Footer({
                   href={WEB_APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
                   {t.footer.columns.platform.web}
                 </a>
@@ -66,7 +66,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={onOpenIosGuide}
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
                   {t.footer.columns.platform.iphoneGuide}
                 </button>
@@ -74,35 +74,35 @@ export function Footer({
             </ul>
           </div>
 
-          {/* Column 2: Ecosystem */}
+          {/* Column 2: Ecosystem v12.1 */}
           <div>
-            <h3 className="text-[12px] font-semibold text-[#F5F5F7]">
+            <h3 className="text-[12px] font-semibold text-[#F4F7F4]">
               {t.footer.columns.ecosystem.title}
             </h3>
             <ul className="mt-4 space-y-2.5 text-[13px]">
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToTarget('#overview')}
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  onClick={() => onSelectEcosystem(0)}
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
-                  {t.footer.columns.ecosystem.mobile}
+                  {t.footer.columns.ecosystem.voice}
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToTarget('#overview')}
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  onClick={() => onSelectEcosystem(1)}
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
-                  {t.footer.columns.ecosystem.desktop}
+                  {t.footer.columns.ecosystem.vibeLab}
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => onSelectEcosystem(2)}
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
                   {t.footer.columns.ecosystem.cam}
                 </button>
@@ -110,10 +110,10 @@ export function Footer({
               <li>
                 <button
                   type="button"
-                  onClick={() => onSelectEcosystem(1)}
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  onClick={() => onSelectEcosystem(3)}
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
-                  {t.footer.columns.ecosystem.studio}
+                  {t.footer.columns.ecosystem.festive}
                 </button>
               </li>
             </ul>
@@ -121,7 +121,7 @@ export function Footer({
 
           {/* Column 3: Trust & Releases */}
           <div className="col-span-2 sm:col-span-1">
-            <h3 className="text-[12px] font-semibold text-[#F5F5F7]">
+            <h3 className="text-[12px] font-semibold text-[#F4F7F4]">
               {t.footer.columns.trust.title}
             </h3>
             <ul className="mt-4 space-y-2.5 text-[13px]">
@@ -130,7 +130,7 @@ export function Footer({
                   href={RELEASES_PAGE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
                   {t.footer.columns.trust.releases}
                 </a>
@@ -139,7 +139,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={onOpenMigration}
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
                   {t.footer.columns.trust.migration}
                 </button>
@@ -149,7 +149,7 @@ export function Footer({
                   href={ISSUES_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
                   {t.footer.columns.trust.issues}
                 </a>
@@ -159,7 +159,7 @@ export function Footer({
                   href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#F5F5F7]"
+                  className="transition-colors hover:text-[#F4F7F4]"
                 >
                   {t.footer.columns.trust.source}
                 </a>
@@ -169,16 +169,16 @@ export function Footer({
         </div>
 
         {/* Bottom Copyright & Brand Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-[#F4F7F4]/[0.08] pt-6 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-4">
-            <KlyxWordmark className="h-[16px] w-auto opacity-90" />
-            <span className="text-[12px] text-[#86868B]">{t.footer.copyright}</span>
+            <RefourxWordmark size="sm" className="opacity-95" />
+            <span className="text-[12px] text-[#8E9890]">{t.footer.copyright}</span>
           </div>
 
           <button
             type="button"
             onClick={toggleLocale}
-            className="btn-tactile font-mono text-[11px] text-[#86868B] hover:text-[#F5F5F7]"
+            className="btn-tactile font-mono text-[11px] text-[#8E9890] hover:text-[#F4F7F4]"
           >
             {locale === 'id' ? 'Indonesia · Switch to English' : 'English · Ganti ke Indonesia'}
           </button>

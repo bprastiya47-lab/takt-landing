@@ -120,7 +120,7 @@ function createContactShadowTexture(): THREE.CanvasTexture {
 }
 
 /**
- * Builds composite 10+ part 3D Titanium Phone (KLYX Mobile & KLYX Cam)
+ * Builds composite 10+ part 3D Titanium Phone (ReFourX Mobile & ReFourX Cam)
  */
 function buildTitaniumPhone(
   playerTex: THREE.CanvasTexture,
@@ -197,7 +197,7 @@ function buildTitaniumPhone(
     envMapIntensity: 1.6,
   });
 
-  const accentDotMat = new THREE.MeshBasicMaterial({ color: '#B8F21D' });
+  const accentDotMat = new THREE.MeshBasicMaterial({ color: '#C4F135' });
 
   disposables.materials.push(
     titaniumFrameMat,
@@ -299,7 +299,7 @@ function buildTitaniumPhone(
   volDownBtn.position.set(-W * 0.5 - 0.008, -0.04, 0);
   root.add(powerBtn, actionBtn, volUpBtn, volDownBtn);
 
-  // Subtle machined KLYX badge on rear glass
+  // Subtle machined ReFourX badge on rear glass
   const emblemGeom = new THREE.PlaneGeometry(0.18, 0.18);
   disposables.geometries.push(emblemGeom);
   const emblemMesh = new THREE.Mesh(emblemGeom, lensRingMat);
@@ -311,7 +311,7 @@ function buildTitaniumPhone(
 }
 
 /**
- * Builds composite 12+ part 3D Unibody Aluminum Laptop (KLYX Desktop v7.0)
+ * Builds composite 12+ part 3D Unibody Aluminum Laptop (ReFourX Desktop v12.1)
  * Hinged screen at crisp 105° opening angle
  */
 function buildAluminumLaptop(
@@ -550,30 +550,30 @@ function StaticHardwareFallback({
   return (
     <div className="flex h-full w-full flex-col items-center justify-center px-6">
       {device === 'phone' ? (
-        <div className="flex h-[320px] w-[164px] flex-col justify-between rounded-[30px] border border-white/15 bg-[#121215] p-3.5 shadow-2xl">
-          <div className="mx-auto h-3 w-12 rounded-full bg-black" />
+        <div className="flex h-[320px] w-[164px] flex-col justify-between rounded-[30px] border border-[#F4F7F4]/15 bg-[#121713] p-3.5 shadow-2xl">
+          <div className="mx-auto h-3 w-12 rounded-full bg-[#0B0F0C]" />
           <div className="space-y-2.5">
-            <div className="aspect-square w-full rounded-2xl border border-white/10 bg-[#1B1B20]" />
-            <div className="h-2.5 w-3/4 rounded bg-white/80" />
-            <div className="h-2 w-1/2 rounded bg-white/25" />
+            <div className="aspect-square w-full rounded-2xl border border-[#F4F7F4]/10 bg-[#18201A]" />
+            <div className="h-2.5 w-3/4 rounded bg-[#F4F7F4]/80" />
+            <div className="h-2 w-1/2 rounded bg-[#F4F7F4]/25" />
           </div>
           <div className="flex items-center justify-center gap-3 pb-1">
-            <span className="h-7 w-7 rounded-full bg-[#F5F5F7]" />
+            <span className="h-7 w-7 rounded-full bg-[#C4F135]" />
           </div>
         </div>
       ) : (
         <div className="flex w-full max-w-[360px] flex-col items-center">
-          <div className="aspect-[16/10] w-full rounded-t-2xl border border-white/15 bg-[#121215] p-4 shadow-2xl">
+          <div className="aspect-[16/10] w-full rounded-t-2xl border border-[#F4F7F4]/15 bg-[#121713] p-4 shadow-2xl">
             <div className="grid h-full grid-cols-12 gap-3">
-              <div className="col-span-3 rounded-lg bg-white/[0.04]" />
-              <div className="col-span-6 rounded-lg bg-white/[0.06]" />
-              <div className="col-span-3 rounded-lg bg-white/[0.04]" />
+              <div className="col-span-3 rounded-lg bg-[#F4F7F4]/[0.04]" />
+              <div className="col-span-6 rounded-lg bg-[#F4F7F4]/[0.06]" />
+              <div className="col-span-3 rounded-lg bg-[#C4F135]/[0.12]" />
             </div>
           </div>
-          <div className="h-3 w-[108%] rounded-b-xl border-t border-white/20 bg-[#25252A]" />
+          <div className="h-3 w-[108%] rounded-b-xl border-t border-[#F4F7F4]/20 bg-[#232A25]" />
         </div>
       )}
-      <p className="mt-4 text-xs text-[#86868B]">{fallbackNote}</p>
+      <p className="mt-4 text-xs text-[#8E9890]">{fallbackNote}</p>
     </div>
   );
 }
@@ -952,7 +952,7 @@ export function Hardware3DStage({
     <div
       ref={containerRef}
       className="relative h-full w-full touch-pan-y select-none"
-      aria-label={device === 'laptop' ? 'Interactive 3D KLYX Desktop Laptop' : 'Interactive 3D KLYX Mobile Phone'}
+      aria-label={device === 'laptop' ? 'Interactive 3D ReFourX Desktop Laptop' : 'Interactive 3D ReFourX Mobile Phone'}
     />
   );
 }

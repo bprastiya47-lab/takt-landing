@@ -1,14 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="15" fill="#060606" />
-  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
-  <!-- 4 sharp K-equalizer columns in #B8F21D -->
-  <rect x="12" y="17" width="4.5" height="30" rx="1" fill="#B8F21D" />
-  <rect x="19" y="27.5" width="4.5" height="9" rx="1" fill="#B8F21D" />
-  <rect x="25.5" y="22" width="4.5" height="7.5" rx="1" fill="#B8F21D" />
-  <rect x="25.5" y="34.5" width="4.5" height="7.5" rx="1" fill="#B8F21D" />
-  <rect x="32" y="17" width="4.5" height="7" rx="1" fill="#B8F21D" />
-  <rect x="32" y="40" width="4.5" height="7" rx="1" fill="#B8F21D" />
-  <!-- Two-tone X glyph (#FFFFFF + #B8F21D) -->
-  <path d="M40.5 18L53 46" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="square" />
-  <path d="M53 18L40.5 46" stroke="#B8F21D" stroke-width="3.6" stroke-linecap="square" />
+  <rect width="64" height="64" rx="15" fill="#0B0F0C" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" stroke="#F4F7F4" stroke-opacity="0.12" stroke-width="1.5" />
+  <!-- ReFourX Two-Tone Geometric X (#F4F7F4 + #C4F135 with sharp #0B0F0C intersection cutout) -->
+  <polygon points="15,14 24.5,14 49,50 39.5,50" fill="#F4F7F4" />
+  <polygon points="41.5,14 52,14 22.5,50 12,50" fill="#0B0F0C" />
+  <polygon points="39.5,14 49,14 24.5,50 15,50" fill="#C4F135" />
 </svg>

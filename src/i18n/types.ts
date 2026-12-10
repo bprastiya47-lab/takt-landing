@@ -77,6 +77,7 @@ export interface Dictionary {
     shaCopy: string;
     shaCopied: string;
     shaFallback: string;
+    shaOpenRelease: string;
     cards: {
       android: {
         name: string;
@@ -121,7 +122,7 @@ export interface Dictionary {
     subtitle: string;
     items: EcosystemItemCopy[];
     stageCaptions: {
-      sync: string;
+      voice: string;
       dsp: string;
       cam: string;
       guest: string;
@@ -140,10 +141,10 @@ export interface Dictionary {
       };
       ecosystem: {
         title: string;
-        mobile: string;
-        desktop: string;
+        voice: string;
+        vibeLab: string;
         cam: string;
-        studio: string;
+        festive: string;
       };
       trust: {
         title: string;

@@ -33,12 +33,12 @@ function AppShell() {
   }, []);
 
   const handleOpenMigration = useCallback(() => {
-    setEcosystemIndex(4); // Index 4 = Peralihan TAKT -> KLYX
+    setEcosystemIndex(4); // Index 4 = Peralihan TAKT / KLYX -> ReFourX
     scrollToTarget('#ecosystem');
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#000000] text-[#F5F5F7]">
+    <div className="relative min-h-screen bg-[#0B0F0C] text-[#F4F7F4]">
       <a href="#main-content" className="skip-link">
         {t.skipLink}
       </a>

@@ -12,13 +12,22 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-const STORAGE_KEY = 'klyx_locale';
+const STORAGE_KEY = 'refourx_locale';
+const LEGACY_STORAGE_KEYS = ['klyx_locale', 'takt_locale'];
 
 function getInitialLocale(): Locale {
   if (typeof window === 'undefined') return 'id';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'id' || saved === 'en') return saved;
+
+    for (const legacyKey of LEGACY_STORAGE_KEYS) {
+      const legacySaved = window.localStorage.getItem(legacyKey);
+      if (legacySaved === 'id' || legacySaved === 'en') {
+        window.localStorage.setItem(STORAGE_KEY, legacySaved);
+        return legacySaved;
+      }
+    }
   } catch {
     // ignore storage errors
   }

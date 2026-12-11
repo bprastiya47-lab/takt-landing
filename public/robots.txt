@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://refourxdownload.vercel.app/sitemap.xml
